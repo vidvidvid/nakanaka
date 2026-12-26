@@ -5,171 +5,343 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nakanaka</title>
 <meta name="description" content="nakanaka – vid@nakanaka.si">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#123033">
 <meta property="og:title" content="nakanaka">
 <meta property="og:description" content="vid@nakanaka.si">
 <meta property="og:url" content="https://nakanaka.si/">
-<meta property="og:image" content="https://nakanaka.si/og.png">
+<meta property="og:image" content="https://nakanaka.si/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://nakanaka.si/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-18.5 -93.7 120 120'%3E%3Crect x='-18.5' y='-93.7' width='120' height='120' rx='26' fill='%23080808'/%3E%3Cpath d='M3.5 -0.0L25.6 -0.0L25.6 -51.8L25.9 -51.8L43.3 -0.0L78.3 -0.0L78.3 -67.5L56.1 -67.5L55.9 -16.8L55.7 -16.8L38.7 -67.5L3.5 -67.5Z' fill='%23ff3a0a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22.3 -93.7 120 120'%3E%3Crect x='-22.3' y='-93.7' width='120' height='120' rx='26' fill='%23123033'/%3E%3Cpath d='M3.6 -0.0L20.8 -0.0L20.8 -55.3L21.0 -55.3L43.0 -0.0L70.1 -0.0L70.1 -67.5L52.9 -67.5L52.8 -13.1L52.6 -13.1L31.0 -67.5L3.6 -67.5Z' fill='%23f4e8d0'/%3E%3C/svg%3E">
 <style>
   /* Anybody by Tyler Finck / ETC, SIL Open Font License 1.1 – see OFL.txt */
-  @font-face { font-family: Anybody; src: url(data:font/woff2;base64,d09GMgABAAAAAAYYABAAAAAACwgAAAW9AAEdLwAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgjQcKgZgP1NUQVQ+AHQRCAqHOIYkATYCJAMoCxYABCAFhUwHIAwHG0YJKB6F6UbdXdjVWr2ONXggOu3fzCLalEzbExEchEo5k2lyH2YO14ZY+ky8imdRbW+67cUalZRpRJK1SP8DwCL8/+9X/KY1j1eKj45Z5P13qu/kZmIWLSVgJFBhRAkt+OKCLaCvWjqTlEgFP/kUxGHpAARgAPpLBALT4y1gpRz1kO06dHNCTRqeOQUKFWDT6Ddx9IwpZGiGM5bqXBtoRmBGUsgMnscmdCzArwXBb0M26JfKT71anGOhOfjci8fsi40JI0wFoKKFFQWZkXdQvCoTGroQTKo8VaIOMwYgYr5wknxBEiGjouMcK1BJnB2Fk1UtIP9MBy1KPQGsE3uRV5gs7wJ7wa3aO9v25E2ZbL3B/44I5mXyqPIE1K1aByI4UBA08DkQhQCqIXNGZY4TQM7YcZlCIP4NKohImsEp3wtFVJElCVmQghBylWEY1m3H16AVDDwKGggbr4kT+X5X8G0P7bDNJhutt9rKBBiAQASDhEqyQoEc1gEiHsQ1gFSFCsgDX3ytrBCmJaiqatXCKphVV8TkxYFAoKrLrnn9H1sX+Xw+5/DTgYBtcVkZESPJcSvD0z2L/I9uCe/pxwGbnSM+X6S9wMgbtvQT4S71WRf5hZfbh7P3Y2PJp3LWZ6GPtBiKtCs54+0Tcu2KxzPWGGUybHaT28iza7PfPqQ4ktVw6Sfiknb7M5K6RvoHfMjtI1fZR+QRcw+TR9tDC4xca74xUNqVvGrXudc88GlcAI+V+2RXKHP6PIMf3UodaHVuuuVvFPjcYCMpccPJXxcKnoC/yekPPwxyIjiU7XPNn+oNvC7L97uKc4svxz5gW2JxjQFNejrWD3yxd/fzpiO/mPF+2vU2iyYkd5q7qOOgdsWpHQbPLd+5R6u0G4vLKq50dZ4/bHSXZSs9zyr6/qh7NN5XKlf+9fDJ1iBz4e4pzddm4JmDnr4GbcqDy0rmmwnHTg66tbBkyeZlFy9+/TstKbm1YOCx4xMy31IiKtd3pFZuzML1W9dnaus1Xpoamc6+929D6781x49P/vve8/Nf3t9ffQ0T177o/7hp06gt64ZH/1QrXmnCyI13Rq+5fM2bm7PoMnVfWJpMPPLyQu/Fv8Y+o//IaNQqrTdn2YuhqW367GxRWlQQklRw6NzFJgd+jXtF68nN66ytV7jjzZDULn12t5+1poR/VHK7rQci264UkXVXHqJPbFx2HM1O1Bt7LWaHI7Pyjae32w0ckuSN7ttzX+L65pnj220UY8XSrAfPS8Obb1v3U43HUM9yMUJMbr5uctcu5X4Lq9by3zVG8BtYqX3nZdVmDGu3hjEc6hYN7VVQsaOrqEKXhodNX7euOzS1Vc9daeu75uZ1OiKmyyUl7/2yje77/nVX4+Tsl+dm/im2i5IuD2atPTH6QYvXSe+HO+YviW5jrZHWdXTrBEdyq4jPEqICXnctAEpuEAVEcs3D871/DA1t9ptZMb0gAu90dPUjAl+4Ai2JDz5Zrp4O6EgABGwcwfc1EmqvQhRc1iq7weuDmOjj6cm73HWYqLfe7deWq64SL+vRN4s0k+0uOjb7CXCahRnEEaoFOAEWnSCOEzpJCA90dpGOXxtCA/GnjQCrrKETGLIRixS2e14UVtmLPhhCiIWChIwDUIdaX3kHTjsT8q1BSmAJxscAmlmgKojDUalcHGSphY2VsjvOgWBToyY1GYvy+OtcWMqMBGNQoT0OHAIOAhYMJZyEEARKtAVTKX6+nNVbzdMVEDsEJFx0GCzfQBugAxj0gL6SiejrlAJAk1AqchzCRoAHyALBV6sEZHbDwL5MWQD0rOJclP3cbtmwIrqzIBtF2Q7UpsaXp9ITFx6GOD8cb4dKY4hF94dzOtCl8RROXbaWtR1qOLqbZsINaZ7gJFRmZpZYHiCQVNvRkxELFs4P5CtUOSNMm84pDkyjcDe8P8aAiANAsEaTQd8LIjj36lIA) format("woff2"); }
+  @font-face { font-family: Anybody; src: url(data:font/woff2;base64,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) format("woff2"); }
   * { box-sizing: border-box; margin: 0; }
-  html { background: #080808; color: #f6f6f6; }
-  body {
-    --edge: clamp(14px, 1.6vw, 28px);
-    height: 100vh;
-    height: 100svh;
-    display: flex;
-    flex-direction: column;
-    gap: var(--edge);
-    padding: var(--edge);
-    overflow: hidden;
-    font: 400 clamp(1.1rem, 2.1vw, 2rem)/1 Anybody, system-ui, sans-serif;
-  }
-  h1 { flex: 1; min-height: 0; position: relative; font-size: 15vw; }
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
-  a { align-self: flex-start; padding-block: .3em; color: inherit; text-decoration: none; transition: color .2s; }
-  a:hover { color: #ff3a0a; }
-  a:focus-visible { outline: 2px solid #ff3a0a; outline-offset: 4px; }
+  html { background: #1a100d; color: #f4e8d0; overflow: hidden; }
+  body { width: 100%; height: 100vh; height: 100svh; position: relative; overflow: hidden; font: 400 clamp(1.1rem, 2vw, 1.8rem)/1 Anybody, system-ui, sans-serif; }
+  h1 { font-size: 15vw; }
+  canvas { position: absolute; top: 0; left: 0; display: block; }
+  #knit { touch-action: none; }
+  #lace { pointer-events: none; }
+  a { position: absolute; left: clamp(16px, 2vw, 32px); bottom: clamp(12px, 1.6vw, 24px); padding-block: .3em; color: inherit; text-decoration: none; transition: color .2s; }
+  a:hover { color: #f0a52b; }
+  a:focus-visible { outline: 2px solid #f0a52b; outline-offset: 4px; }
 </style>
 </head>
 <body>
-<h1><canvas role="img" aria-label="nakanaka"></canvas><noscript>nakanaka</noscript></h1>
+<h1><canvas id="knit" role="img" aria-label="nakanaka"></canvas><noscript>nakanaka</noscript></h1>
+<canvas id="lace" aria-hidden="true"></canvas>
 <a href="mailto:vid@nakanaka.si">vid@nakanaka.si</a>
-<script>
-// Each glyph: [advance, advance delta, path ops, points, point deltas], from Anybody Black,
-// narrowest (width 50) plus the delta to widest (width 150).
-const GLYPHS = {"N":[961,1555,"MLLLLLLLLLLLZ",[12,0,354,0,354,1097,362,1097,404,0,948,0,948,1350,604,1350,596,264,592,264,546,1350,12,1350],[128,0,352,0,352,-135,348,-135,1026,0,1372,0,1372,0,1150,0,1158,162,1161,162,508,0,128,0]],"A":[760,1630,"MLLLLLLLZMLLLZ",[10,0,360,0,367,314,394,314,400,0,750,0,652,1352,104,1352,366,568,377,1100,383,1100,395,568],[89,0,329,0,454,-50,1181,-50,1305,0,1545,0,915,0,725,0,602,38,821,-28,817,-28,1035,38]],"K":[766,1284,"MLLLLLLLLLLZ",[12,0,356,0,356,556,410,0,758,0,663,674,756,1350,408,1350,356,793,356,1350,12,1350],[128,0,348,0,348,-6,948,0,1268,0,557,0,1268,0,948,0,348,7,348,0,128,0]]};
-const WORD = 'NAKANAKA', CAP = 1350;
-const HEAT = [[246, 246, 246], [255, 214, 64], [255, 106, 0], [255, 42, 8]];
 
-const canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d');
+<script id="yarn" type="x-shader/x-fragment">
+precision highp float;
+uniform sampler2D chart;          // the knitting chart: one texel per stitch
+uniform vec2 res, grid, cell, spot;
+uniform float lens, time;
+uniform vec3 waves[4];            // x, y, age (age < 0 = off)
+
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float bayer2(vec2 a) { a = floor(a); return fract(a.x / 2. + a.y * a.y * .75); }
+float bayer4(vec2 a) { return bayer2(.5 * a) * .25 + bayer2(a); }
+
+float ring(vec3 w, vec2 p) {
+  if (w.z < 0.) return 0.;
+  float d = (distance(p, w.xy) / max(res.x, res.y) - w.z * .7) / .085;
+  return exp(-d * d - w.z * 1.5);
+}
+
+vec3 yarn(float i) {
+  if (i < .5) return vec3(.075, .215, .225);   // petrol
+  if (i < 1.5) return vec3(.965, .905, .79);   // cream
+  if (i < 2.5) return vec3(.945, .66, .2);     // mustard
+  if (i < 3.5) return vec3(.86, .34, .15);     // rust
+  return vec3(.76, .1, .16);                   // carnation red
+}
+
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y), d = (p - spot) / lens;
+  float bulge = exp(-dot(d, d));
+  vec2 q = spot + (p - spot) * (1. - .4 * bulge);
+  float swell = 0.;
+  for (int i = 0; i < 4; i++) {
+    float r = ring(waves[i], p);
+    swell += r;
+    q -= normalize(p - waves[i].xy + .01) * r * cell.x * 2.4;
+  }
+
+  // Stockinette: each stitch is a V, so shear the rows down towards the middle of the column.
+  vec2 g = q / cell;
+  float fx = fract(g.x), arm = 1. - abs(fx * 2. - 1.);
+  float s = g.y - .95 * arm + .5;
+  vec2 st = vec2(floor(g.x), floor(s));
+  float fy = fract(s);
+  vec4 c = texture2D(chart, (st + .5) / grid);
+
+  vec2 at = (st + .5) * cell, h = (at - spot) / (lens * 1.15);
+  float heat = exp(-dot(h, h)) * 1.15;
+  for (int i = 0; i < 4; i++) heat += ring(waves[i], at) * 1.3;
+
+  float dither = bayer4(st) - .47, idx = 0.;
+  if (c.r > .5) idx = 1. + clamp(floor(heat * 3.3 + dither), 0., 3.);
+  else if (c.g > .1) idx = floor(c.g * 5. + .5);
+  vec3 col = yarn(idx) * (.95 + .1 * hash(st));
+
+  float round_ = pow(4. * arm * (1. - arm), .42) * pow(4. * fy * (1. - fy), .42);
+  float light = mix(.26, 1.06, round_) * (1. + .3 * (.5 - fy)) * (fx < .5 ? 1.05 : .95);
+  light *= .87 + .19 * (.5 + .5 * sin(6.2832 * (arm * 1.9 + fy * 1.1)));
+  light *= .96 + .08 * hash(floor(p / 1.5));
+  light *= 1. - .5 * bulge * dot(d, vec2(.55, .85)) + .3 * swell;
+  light *= 1. + .05 * sin(p.x / res.x * 9. + p.y / res.y * 4. + time * .25);
+  gl_FragColor = vec4(col * light, 1.);
+}
+</script>
+<script>
+// Each glyph: [advance, advance delta, path ops, points, point deltas], from Anybody ExtraBold,
+// narrowest (width 50) plus the delta to widest (width 150).
+const GLYPHS = {"N":[782,1615,"MLLLLLLLLLLLZ",[15.8232421875,0,281.3583984375,0,281.3583984375,1152.1980590820312,289.11944580078125,1152.1980590820312,337.09326171875,0,762.57275390625,0,762.57275390625,1350,495.5155029296875,1350,489.4271240234375,206.1734619140625,485.18817138671875,206.1734619140625,433.6922607421875,1350,15.8232421875,1350],[126.5662841796875,0,297.0408935546875,0,297.0408935546875,-103.21929931640625,292.80194091796875,-103.21929931640625,1160.769287109375,0,1420.2684326171875,0,1420.2684326171875,0,1251.31591796875,0,1257.404296875,123.767578125,1260.8822021484375,123.767578125,411.9410400390625,0,126.5662841796875,0]],"A":[617,1711,"MLLLLLLLZMLLLZ",[12.867431640625,0,284.25201416015625,0,292.44677734375,343.39117431640625,323.98687744140625,343.39117431640625,331.181640625,0,602.80517578125,0,519.6202392578125,1351.7610473632812,92.76922607421875,1351.7610473632812,291.68572998046875,541.9541625976562,305.07525634765625,1154.481201171875,310.3583984375,1154.481201171875,324.7479248046875,541.9541625976562],[91.3895263671875,0,275.71356201171875,0,439.42388916015625,-38.0523681640625,1277.536865234375,-38.0523681640625,1440.2471923828125,0,1624.332275390625,0,932.4435424804688,1.67266845703125,788.5614013671875,1.67266845703125,555.8821411132812,28.9197998046875,861.3829956054688,-17.9639892578125,858.099853515625,-17.9639892578125,1162.6007080078125,28.9197998046875]],"K":[628,1322,"MLLLLLLLLLLZ",[15.8232421875,0,282.8804931640625,0,282.8804931640625,583.2406005859375,345.72174072265625,0,615.8231811523438,0,522.0179443359375,674,614.0621337890625,1350,343.960693359375,1350,282.8804931640625,765.5204467773438,282.8804931640625,1350,15.8232421875,1350],[126.5662841796875,0,293.9967041015625,0,293.9967041015625,-6.0,1031.3944702148438,0,1281.1423950195312,0,454.728271484375,0,1278.9918212890625,0,1029.243896484375,0,293.9967041015625,6.76104736328125,293.9967041015625,0,126.5662841796875,0]]};
+const CAP = 1350;
+
+// Fair Isle bands. The third one is "NAKA" in ASCII: one letter per column, one bit per stitch.
+const BITS = [...'NAKA'].map((c) => c.charCodeAt(0).toString(2).padStart(8, '0'));
+const BANDS = [
+  { yarn: 4, rows: ['.XX.XX..', 'XXXXXXX.', 'XXXXXXX.', 'XXXXXXX.', '.XXXXX..', '..XXX...', '...X....'] },
+  { yarn: 2, rows: ['...X....', '..X.X...', '.X.X.X..', 'X.XXX.X.', '.X.X.X..', '..X.X...', '...X....'] },
+  { yarn: 1, rows: [...Array(8)].map((_, bit) => BITS.map((b) => (b[bit] === '1' ? 'X' : '.') + '.').join('')) },
+];
+const BAND = 11;
+
+const $ = (id) => document.getElementById(id);
+const knit = $('knit'), lace = $('lace'), lctx = lace.getContext('2d');
+const chart = document.createElement('canvas'), cctx = chart.getContext('2d');
+const doily = document.createElement('canvas');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-const spot = { x: .5, y: .5, vx: 0, vy: 0 };
-let W = 0, H = 0, rows = 6, gap = 8, pointer = null, lastMove = -1e9, waves = [], last = 0, clock = 0;
+const spot = { x: .68, y: .45, vx: 0, vy: 0 };
+let W, H, hem, dpr, cw, ch, cols, rows, words, word, tile, laceH, bobbins = [];
+let pointer = null, lastMove = -1e9, waves = [], last = 0, clock = 2, gl, U = {};
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const bell = (d) => Math.exp(-d * d);
 
-function heat(v) {
-  const t = clamp(v, 0, 1) * (HEAT.length - 1), i = Math.min(HEAT.length - 2, t | 0), f = t - i;
-  return `rgb(${HEAT[i].map((a, k) => Math.round(a + (HEAT[i + 1][k] - a) * f))})`;
+function setupGL() {
+  gl = knit.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true });
+  if (!gl) return;
+  const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }'));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, $('yarn').textContent));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, 'a');
+  gl.vertexAttribPointer(gl.getAttribLocation(prog, 'a'), 2, gl.FLOAT, false, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  for (const k of ['MIN_FILTER', 'MAG_FILTER']) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl.NEAREST);
+  for (const k of ['WRAP_S', 'WRAP_T']) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl.CLAMP_TO_EDGE);
+  for (const n of ['res', 'grid', 'cell', 'spot', 'lens', 'time', 'waves']) U[n] = gl.getUniformLocation(prog, n);
 }
 
 function resize() {
-  const box = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-  W = box.width; H = box.height;
-  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  rows = clamp(Math.round(3.4 + 3.6 * H / W), 4, 11);
-  gap = clamp(Math.min(W, H) * .012, 5, 12);
-  if (still.matches) draw(2);
+  W = document.body.clientWidth; H = document.body.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+  const phone = W < 700;
+  tile = W / Math.max(3, Math.round(W / Math.min(phone ? 94 : 132, H * .2)));
+  laceH = tile * .78;
+  hem = Math.round(H - laceH - (phone ? 122 : clamp(H * .2, Math.min(150, H * .3), 184)));
+  cw = phone ? clamp(W / 76, 4.8, 8) : clamp(W / 190, 6, 13); ch = cw * .8;
+  cols = Math.ceil(W / cw) + 1; rows = Math.ceil(hem / ch) + 1;
+  word = phone ? 'NAKA' : 'NAKANAKA';
+  words = phone ? (rows > 100 ? 4 : 2) : clamp(Math.round((rows - BAND) / 28), 1, 5);
+  chart.width = cols; chart.height = rows;
+  knit.width = Math.round(W * dpr); knit.height = Math.round(hem * dpr);
+  knit.style.width = W + 'px'; knit.style.height = hem + 'px';
+  lace.width = Math.round(W * dpr); lace.height = Math.round(H * dpr);
+  lace.style.width = W + 'px'; lace.style.height = H + 'px';
+  makeLace(); hangBobbins(phone);
+  if (still.matches) draw();
 }
 
-// Shockwaves from clicks: a ring that expands and fades.
-function shock(x, y, t) {
-  let s = 0;
-  for (const w of waves) {
-    const age = t - w.t, d = Math.hypot((x - w.x) * W, (y - w.y) * H) / Math.max(W, H);
-    s += 1.3 * bell((d - age * .75) / .11) * Math.exp(-age * 1.6);
-  }
-  return s;
-}
+// ---- Letters ----------------------------------------------------------------------------
 
-// How far to open the width axis, and how much to scale the rest, to fill `width` exactly.
-function fit(ch, width, sy) {
-  const [adv, dAdv] = GLYPHS[ch];
-  const t = clamp((width / Math.min(sy, W * .00042) - adv) / dAdv, 0, 1);
-  return [t, width / (adv + dAdv * t)];
-}
-
-// Blank space on the left and right of a glyph, so rows can sit flush with the edges.
-function bearings(ch, width, sy) {
-  const [adv, dAdv, , p, d] = GLYPHS[ch], [t, sx] = fit(ch, width, sy);
-  let lo = Infinity, hi = -Infinity;
-  for (let k = 0; k < p.length; k += 2) { const v = p[k] + d[k] * t; lo = Math.min(lo, v); hi = Math.max(hi, v); }
-  return [lo * sx, (adv + dAdv * t - hi) * sx];
-}
-
-function glyph(ch, x, base, width, sy) {
-  const [, , ops, p, d] = GLYPHS[ch], [t, sx] = fit(ch, width, sy);
+function glyph(chr, x, base, width, h) {
+  const [adv, dAdv, ops, p, d] = GLYPHS[chr], sy = h / CAP;
+  const t = clamp((width / (sy * .8) - adv) / dAdv, 0, 1), sx = width / (adv + dAdv * t);
   const X = (k) => x + (p[k] + d[k] * t) * sx, Y = (k) => base - (p[k + 1] + d[k + 1] * t) * sy;
   let k = 0;
-  ctx.beginPath();
+  cctx.beginPath();
   for (const op of ops) {
-    if (op === 'M') { ctx.moveTo(X(k), Y(k)); k += 2; }
-    else if (op === 'L') { ctx.lineTo(X(k), Y(k)); k += 2; }
-    else if (op === 'Q') { ctx.quadraticCurveTo(X(k), Y(k), X(k + 2), Y(k + 2)); k += 4; }
-    else ctx.closePath();
+    if (op === 'M') { cctx.moveTo(X(k), Y(k)); k += 2; }
+    else if (op === 'L') { cctx.lineTo(X(k), Y(k)); k += 2; }
+    else if (op === 'Q') { cctx.quadraticCurveTo(X(k), Y(k), X(k + 2), Y(k + 2)); k += 4; }
+    else cctx.closePath();
   }
-  ctx.fill();
+  cctx.fill();
 }
 
-function draw(t) {
-  ctx.clearRect(0, 0, W, H);
-  const ry = Math.max(.2, 1.1 / rows);
-  const heights = Array.from({ length: rows }, (_, r) => {
-    const y = (r + .5) / rows;
-    return Math.exp(.42 * Math.sin(r * .95 + t * .7) + 1.05 * bell((y - spot.y) / ry) + .5 * shock(spot.x, y, t));
-  });
-  const unit = (H - gap * (rows - 1)) / heights.reduce((a, b) => a + b);
-  let y = 0;
-  heights.forEach((v, r) => {
-    const h = v * unit, cy = (r + .5) / rows;
-    const hot = [...WORD].map((_, i) => {
-      const cx = (i + .5) / WORD.length;
-      return bell(Math.hypot((cx - spot.x) / .2, (cy - spot.y) / (ry * 1.25))) + shock(cx, cy, t);
+function drawChart() {
+  cctx.fillStyle = '#000'; cctx.fillRect(0, 0, cols, rows);
+  const h = Math.floor((rows - 1 - BAND * (words + 1)) / words), used = h * words + BAND * (words + 1);
+  let y = Math.floor((rows - 1 - used) / 2);
+  for (let r = 0; r <= words; r++) {
+    const band = BANDS[r % 3], top = y + Math.floor((BAND - band.rows.length) / 2);
+    cctx.fillStyle = `rgb(0,${band.yarn * 51},0)`;
+    const shift = Math.floor(cols / 2) % 8;
+    band.rows.forEach((line, j) => {
+      for (let x = 0; x < cols; x++) if (line[(x - shift + 800) % 8] === 'X') cctx.fillRect(x, top + j, 1, 1);
     });
-    const w = hot.map((z, i) => Math.exp(
-      .5 * Math.sin(i * .8 + r * .5 + t) + .25 * Math.sin(i * .45 - r * .7 + t * .6) + 1.15 * z));
+    y += BAND;
+    if (r === words) break;
+    const cy = (y + h / 2) * ch / hem, side = 2.5, air = 1, span = W / cw - side * 2 - air * (word.length - 1);
+    const w = [...word].map((_, i) => {
+      const cx = (i + .5) / word.length;
+      return Math.exp((word.length > 4 ? 1 : .55) * (.34 * Math.sin(i * .9 + r * 1.3 + clock * .8) + .16 * Math.sin(i * .5 - r + clock * .5)
+        + .62 * bell(Math.hypot((cx - spot.x) / .2, (cy - spot.y) / .3))));
+    });
     const sum = w.reduce((a, b) => a + b);
-    const sy = h / CAP, end = WORD.length - 1;
-    let left = 0, total = W;
-    for (let n = 0; n < 3; n++) {
-      left = bearings(WORD[0], w[0] / sum * total, sy)[0];
-      total = W + left + bearings(WORD[end], w[end] / sum * total, sy)[1];
+    let x = side;
+    cctx.fillStyle = '#f00';
+    w.forEach((v, i) => { const width = v / sum * span; glyph(word[i], x, y + h, width, h); x += width + air; });
+    y += h;
+  }
+}
+
+// ---- Klekljana čipka: bobbin lace --------------------------------------------------------
+
+const scallop = (x) => { const u = (x / tile % 1 + 1) % 1 * 2 - 1; return laceH * (.3 + .62 * Math.sqrt(1 - u * u * .94)); };
+
+function makeLace() {
+  doily.width = Math.round(W * dpr); doily.height = Math.round((laceH + 16) * dpr);
+  const c = doily.getContext('2d'), n = Math.round(W / tile), hair = clamp(tile / 120, .75, 1.2);
+  c.scale(dpr, dpr); c.lineCap = c.lineJoin = 'round';
+  const thread = (pts, w = 1, a = .92) => {
+    c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+    c.lineWidth = hair * w; c.strokeStyle = `rgba(250,242,224,${a})`; c.stroke();
+  };
+  // A woven tape: passive threads along the path, one weaver zigzagging across them.
+  const tape = (path, width, len) => {
+    const N = Math.max(12, Math.round(len / 2.6)), at = (t, o) => {
+      const [x, y] = path(t), [x2, y2] = path(t + .002), l = Math.hypot(x2 - x, y2 - y) || 1;
+      return [x - (y2 - y) / l * o, y + (x2 - x) / l * o];
+    };
+    for (let k = -2; k <= 2; k++) thread([...Array(N + 1)].map((_, i) => at(i / N, k / 4 * width)), Math.abs(k) === 2 ? 1.5 : .8);
+    thread([...Array(N + 1)].map((_, i) => at(i / N, (i % 2 ? .5 : -.5) * width)), .8, .85);
+  };
+  const petal = (x, y, a, len, wide) => {
+    const p = (t, o) => { const r = len * t, s = Math.sin(Math.PI * t) * wide * o; return [x + Math.cos(a) * r - Math.sin(a) * s, y + Math.sin(a) * r + Math.cos(a) * s]; };
+    for (const o of [-1, 0, 1]) thread([...Array(15)].map((_, i) => p(i / 14, o)), 1.2);
+    thread([...Array(23)].map((_, i) => p(i / 22, i % 2 ? 1 : -1)), .8);
+  };
+  for (let i = -1; i <= n; i++) {
+    const x0 = i * tile, mid = x0 + tile / 2, arc = (t) => { const a = Math.PI * (1 - t); return [mid + Math.cos(a) * tile * .46, laceH * .3 + Math.sin(a) * laceH * .53]; };
+    // net ground, clipped to the scallop
+    c.save(); c.beginPath(); c.moveTo(x0, 4);
+    for (let k = 0; k <= 30; k++) c.lineTo(...arc(k / 30));
+    c.lineTo(x0 + tile, 4); c.clip();
+    const m = tile / 13;
+    for (let k = -14; k < 28; k++) { thread([[x0 + k * m, 0], [x0 + k * m + laceH, laceH]], .6, .5); thread([[x0 + k * m, 0], [x0 + k * m - laceH, laceH]], .6, .5); }
+    c.restore();
+    // flower
+    const fy = laceH * .42, len = laceH * .29;
+    c.save(); c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.arc(mid, fy, len * 1.12, 0, 7); c.fill(); c.restore();
+    c.beginPath(); c.arc(mid, fy, len * 1.12, 0, 7); c.lineWidth = hair * 1.5; c.strokeStyle = 'rgba(250,242,224,.9)'; c.stroke();
+    for (let k = 0; k < 8; k++) petal(mid, fy, k * Math.PI / 4 + Math.PI / 8, len * 1.08, len * .2);
+    c.beginPath(); c.arc(mid, fy, len * .16, 0, 7); c.fillStyle = '#faf2e0'; c.fill();
+    // scalloped tape with picots
+    tape(arc, laceH * .1, tile * 1.35);
+    for (let k = 1; k < 16; k++) {
+      const [x, y] = arc(k / 16), a = Math.atan2(y - laceH * .3, x - mid), r = laceH * .035, o = laceH * .05 + r;
+      c.beginPath(); c.arc(x + Math.cos(a) * o, y + Math.sin(a) * o, r, 0, 7); c.lineWidth = hair; c.strokeStyle = 'rgba(250,242,224,.95)'; c.stroke();
     }
-    let x = -left;
-    w.forEach((v, i) => {
-      const width = v / sum * total;
-      ctx.fillStyle = heat(hot[i] * 1.12 - .12);
-      glyph(WORD[i], x, y + h, width, sy);
-      x += width;
-    });
-    y += h + gap;
+  }
+  tape((t) => [t * W, laceH * .07 + 2], laceH * .11, W);
+  tape((t) => [t * W, laceH * .24 + 2], laceH * .055, W);
+}
+
+// 32 bobbins (16 on phones), carrying NAKA in binary: dark wood is 1, light wood is 0.
+function hangBobbins(phone) {
+  const bits = BITS.join('').slice(0, phone ? 16 : 32), n = bits.length;
+  bobbins = [...bits].map((bit, i) => {
+    const x = (i + .5) / n * W;
+    return { bit, x, y: hem - 6 + scallop(x) - laceH * .02, len: (phone ? 9 : 14) + (i * 7 % 5) * (phone ? 3 : 5), size: clamp(W / n * .24, 5, 11), a: 0, v: 0 };
   });
+}
+
+function drawBobbin(c, b) {
+  const s = b.size, L = b.len, dark = b.bit === '1';
+  c.save(); c.translate(b.x, b.y); c.rotate(b.a);
+  c.beginPath(); c.moveTo(0, -4); c.lineTo(0, L + 2); c.lineWidth = 1; c.strokeStyle = 'rgba(250,242,224,.9)'; c.stroke();
+  c.translate(0, L); c.scale(s / 10, s / 10);
+  const wood = c.createLinearGradient(-9, 0, 9, 0);
+  (dark ? ['#3b1c10', '#8a4a28', '#2a130b'] : ['#a87038', '#ebc288', '#8a5626']).forEach((v, i) => wood.addColorStop([0, .38, 1][i], v));
+  c.fillStyle = wood;
+  c.beginPath(); c.ellipse(0, 2, 4.4, 2.6, 0, 0, 7); c.fill();
+  c.fillRect(-2, 2, 4, 20);
+  c.beginPath(); c.moveTo(-2, 19); c.bezierCurveTo(-4, 22, -4, 24, -2.6, 27); c.bezierCurveTo(-9, 36, -9.5, 50, -4, 60);
+  c.bezierCurveTo(-3, 63, 3, 63, 4, 60); c.bezierCurveTo(9.5, 50, 9, 36, 2.6, 27); c.bezierCurveTo(4, 24, 4, 22, 2, 19); c.fill();
+  c.fillStyle = '#f4e8d0'; c.beginPath(); c.roundRect(-3.6, 5, 7.2, 13, 2.4); c.fill();
+  c.strokeStyle = 'rgba(120,90,60,.5)'; c.lineWidth = .7;
+  for (let y = 7; y < 18; y += 2.2) { c.beginPath(); c.moveTo(-3.6, y); c.lineTo(3.6, y + .9); c.stroke(); }
+  c.strokeStyle = dark ? 'rgba(244,190,120,.55)' : 'rgba(90,45,20,.5)'; c.lineWidth = 1;
+  for (const [y, w] of [[34, 6.2], [36.5, 6.8], [54, 6.4]]) { c.beginPath(); c.moveTo(-w, y); c.quadraticCurveTo(0, y + 2.4, w, y); c.stroke(); }
+  c.restore();
+}
+
+function drawLace() {
+  lctx.setTransform(dpr, 0, 0, dpr, 0, 0); lctx.clearRect(0, 0, W, H);
+  lctx.save(); lctx.shadowColor = 'rgba(0,0,0,.55)'; lctx.shadowBlur = 8 * dpr; lctx.shadowOffsetY = 4 * dpr;
+  lctx.drawImage(doily, 0, hem - 8, W, doily.height / dpr); lctx.restore();
+  for (const b of bobbins) drawBobbin(lctx, b);
+}
+
+// ---- Loop --------------------------------------------------------------------------------
+
+function draw() {
+  if (gl) {
+    drawChart();
+    gl.viewport(0, 0, knit.width, knit.height);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, chart);
+    gl.uniform2f(U.res, knit.width, knit.height); gl.uniform2f(U.grid, cols, rows);
+    gl.uniform2f(U.cell, cw * dpr, ch * dpr); gl.uniform2f(U.spot, spot.x * knit.width, spot.y * knit.height);
+    gl.uniform1f(U.lens, clamp(Math.min(W, hem) * .3, 90, 230) * dpr); gl.uniform1f(U.time, clock);
+    const v = new Float32Array(12).fill(-1);
+    waves.slice(-4).forEach((w, i) => v.set([w.x * knit.width, w.y * knit.height, clock - w.t], i * 3));
+    gl.uniform3fv(U.waves, v);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  drawLace();
+}
+
+function swing(dt) {
+  const wind = clamp(spot.vx, -3, 3);
+  for (const b of bobbins) {
+    let push = Math.sin(clock * .9 + b.x * .012) * .5 - wind * 5 * bell((b.x / W - spot.x) / .16);
+    for (const w of waves) {
+      const dx = b.x - w.x * W, d = Math.hypot(dx, b.y - w.y * hem) / Math.max(W, hem);
+      push -= Math.sign(dx) * 46 * bell((d - (clock - w.t) * .7) / .07) * Math.exp(-(clock - w.t));
+    }
+    b.v += (-(900 / (b.len + 30)) * Math.sin(b.a) - 1.1 * b.v + push) * dt;
+    b.a = clamp(b.a + b.v * dt, -1.1, 1.1);
+  }
 }
 
 function frame(now) {
-  const dt = Math.min(.04, (now - last) / 1000 || 0);
+  if (still.matches) return draw();
+  const dt = Math.min(.033, (now - last) / 1000 || 0);
   last = now; clock += dt;
   const idle = !pointer || now - lastMove > 4000;
-  const tx = idle ? .5 + .42 * Math.sin(clock * .53) : pointer.x;
-  const ty = idle ? .5 + .4 * Math.sin(clock * .37 + 1.2) : pointer.y;
+  const tx = idle ? .5 + .4 * Math.sin(clock * .43) : pointer.x, ty = idle ? .5 + .32 * Math.sin(clock * .31 + 1.2) : pointer.y;
   const k = idle ? 9 : 70, c = idle ? 6 : 13;
   spot.vx += ((tx - spot.x) * k - spot.vx * c) * dt; spot.x += spot.vx * dt;
   spot.vy += ((ty - spot.y) * k - spot.vy * c) * dt; spot.y += spot.vy * dt;
   waves = waves.filter((w) => clock - w.t < 3);
-  draw(clock);
-  if (!still.matches) requestAnimationFrame(frame);
+  swing(dt); draw();
+  requestAnimationFrame(frame);
 }
 
-const at = (e) => {
-  const b = canvas.getBoundingClientRect();
-  return { x: clamp((e.clientX - b.left) / b.width, 0, 1), y: clamp((e.clientY - b.top) / b.height, 0, 1) };
-};
+const at = (e) => ({ x: clamp(e.clientX / W, 0, 1), y: clamp(e.clientY / hem, 0, 1) });
 addEventListener('pointermove', (e) => { pointer = at(e); lastMove = performance.now(); });
-canvas.addEventListener('pointerdown', (e) => {
-  pointer = at(e); lastMove = performance.now();
-  waves.push({ ...pointer, t: clock });
-});
-new ResizeObserver(resize).observe(canvas);
-still.addEventListener('change', () => still.matches ? draw(2) : requestAnimationFrame(frame));
-resize();
-if (still.matches) { spot.x = .68; spot.y = .42; draw(2); } else requestAnimationFrame(frame);
+knit.addEventListener('pointerdown', (e) => { pointer = at(e); lastMove = performance.now(); waves.push({ ...pointer, t: clock }); });
+still.addEventListener('change', () => requestAnimationFrame(frame));
+setupGL(); resize(); new ResizeObserver(resize).observe(document.body); requestAnimationFrame(frame);
 </script>
 </body>
 </html>
