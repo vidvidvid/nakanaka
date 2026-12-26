@@ -5,57 +5,171 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nakanaka</title>
 <meta name="description" content="nakanaka – vid@nakanaka.si">
-<meta name="theme-color" content="#ffb8d6">
+<meta name="theme-color" content="#080808">
+<meta property="og:title" content="nakanaka">
+<meta property="og:description" content="vid@nakanaka.si">
+<meta property="og:url" content="https://nakanaka.si/">
+<meta property="og:image" content="https://nakanaka.si/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://nakanaka.si/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -30 160 160'%3E%3Crect x='-30' y='-30' width='160' height='160' rx='36' fill='%23ffb8d6'/%3E%3Cpath d='M12 0V100M12 50a38 38 0 0 1 76 0V100' fill='none' stroke='%23a80f1c' stroke-width='24'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-18.5 -93.7 120 120'%3E%3Crect x='-18.5' y='-93.7' width='120' height='120' rx='26' fill='%23080808'/%3E%3Cpath d='M3.5 -0.0L25.6 -0.0L25.6 -51.8L25.9 -51.8L43.3 -0.0L78.3 -0.0L78.3 -67.5L56.1 -67.5L55.9 -16.8L55.7 -16.8L38.7 -67.5L3.5 -67.5Z' fill='%23ff3a0a'/%3E%3C/svg%3E">
 <style>
-  :root { --paper: #ffb8d6; --ink: #a80f1c; }
+  /* Anybody by Tyler Finck / ETC, SIL Open Font License 1.1 – see OFL.txt */
+  @font-face { font-family: Anybody; src: url(data:font/woff2;base64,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) format("woff2"); }
   * { box-sizing: border-box; margin: 0; }
+  html { background: #080808; color: #f6f6f6; }
   body {
-    min-height: 100vh;
-    min-height: 100svh;
+    --edge: clamp(14px, 1.6vw, 28px);
+    height: 100vh;
+    height: 100svh;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 3rem;
-    padding: clamp(1.25rem, 4vw, 4rem);
-    background: var(--paper);
-    color: var(--ink);
-    font: 500 clamp(1.25rem, 2.4vw, 2rem)/1.2 ui-rounded, "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    gap: var(--edge);
+    padding: var(--edge);
+    overflow: hidden;
+    font: 400 clamp(1.1rem, 2.1vw, 2rem)/1 Anybody, system-ui, sans-serif;
   }
-  h1 { display: flex; flex-wrap: wrap; gap: 1.58%; margin-block: auto; }
-  h1 svg { display: block; width: 49.21%; height: auto; overflow: visible; }
-  .letter { fill: none; stroke: currentColor; stroke-width: 24; }
-  .hit { fill: transparent; stroke: none; }
-  a { align-self: flex-start; color: inherit; text-decoration-thickness: .08em; text-underline-offset: .25em; }
-  a:hover { text-decoration-thickness: .16em; }
-  a:focus-visible { outline: .15em solid; outline-offset: .3em; }
-  @media (max-width: 640px) {
-    h1 { row-gap: 1.75rem; }
-    h1 svg { width: 100%; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .letter path { transition: transform .35s cubic-bezier(.3, 1.8, .5, 1); }
-    .letter:hover :not(.hit) { transform: translateY(-16px); }
-  }
+  h1 { flex: 1; min-height: 0; position: relative; font-size: 15vw; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  a { align-self: flex-start; padding-block: .3em; color: inherit; text-decoration: none; transition: color .2s; }
+  a:hover { color: #ff3a0a; }
+  a:focus-visible { outline: 2px solid #ff3a0a; outline-offset: 4px; }
 </style>
 </head>
 <body>
-<h1 aria-label="nakanaka">
-  <svg viewBox="0 -45 428 145" aria-hidden="true">
-    <clipPath id="x-height"><rect width="140" height="100"/></clipPath>
-    <g class="letter"><rect class="hit" x="0" y="-20" width="100" height="120"/><path d="M12 0V100M12 50a38 38 0 0 1 76 0V100"/></g>
-    <g class="letter" transform="translate(114)"><rect class="hit" x="0" y="-20" width="100" height="120"/><path d="M88 0V100M12 50a38 38 0 1 0 76 0a38 38 0 1 0 -76 0"/></g>
-    <g class="letter" transform="translate(228)"><rect class="hit" x="0" y="-45" width="94" height="145"/><path d="M12 -45V100"/><path clip-path="url(#x-height)" d="M12 68L95 -20M38 42L96 122"/></g>
-    <g class="letter" transform="translate(328)"><rect class="hit" x="0" y="-20" width="100" height="120"/><path d="M88 0V100M12 50a38 38 0 1 0 76 0a38 38 0 1 0 -76 0"/></g>
-  </svg>
-  <svg viewBox="0 -45 428 145" aria-hidden="true">
-    <g class="letter"><rect class="hit" x="0" y="-20" width="100" height="120"/><path d="M12 0V100M12 50a38 38 0 0 1 76 0V100"/></g>
-    <g class="letter" transform="translate(114)"><rect class="hit" x="0" y="-20" width="100" height="120"/><path d="M88 0V100M12 50a38 38 0 1 0 76 0a38 38 0 1 0 -76 0"/></g>
-    <g class="letter" transform="translate(228)"><rect class="hit" x="0" y="-45" width="94" height="145"/><path d="M12 -45V100"/><path clip-path="url(#x-height)" d="M12 68L95 -20M38 42L96 122"/></g>
-    <g class="letter" transform="translate(328)"><rect class="hit" x="0" y="-20" width="100" height="120"/><path d="M88 0V100M12 50a38 38 0 1 0 76 0a38 38 0 1 0 -76 0"/></g>
-  </svg>
-</h1>
+<h1><canvas role="img" aria-label="nakanaka"></canvas><noscript>nakanaka</noscript></h1>
 <a href="mailto:vid@nakanaka.si">vid@nakanaka.si</a>
+<script>
+// Each glyph: [advance, advance delta, path ops, points, point deltas], from Anybody Black,
+// narrowest (width 50) plus the delta to widest (width 150).
+const GLYPHS = {"N":[961,1555,"MLLLLLLLLLLLZ",[12,0,354,0,354,1097,362,1097,404,0,948,0,948,1350,604,1350,596,264,592,264,546,1350,12,1350],[128,0,352,0,352,-135,348,-135,1026,0,1372,0,1372,0,1150,0,1158,162,1161,162,508,0,128,0]],"A":[760,1630,"MLLLLLLLZMLLLZ",[10,0,360,0,367,314,394,314,400,0,750,0,652,1352,104,1352,366,568,377,1100,383,1100,395,568],[89,0,329,0,454,-50,1181,-50,1305,0,1545,0,915,0,725,0,602,38,821,-28,817,-28,1035,38]],"K":[766,1284,"MLLLLLLLLLLZ",[12,0,356,0,356,556,410,0,758,0,663,674,756,1350,408,1350,356,793,356,1350,12,1350],[128,0,348,0,348,-6,948,0,1268,0,557,0,1268,0,948,0,348,7,348,0,128,0]]};
+const WORD = 'NAKANAKA', CAP = 1350;
+const HEAT = [[246, 246, 246], [255, 214, 64], [255, 106, 0], [255, 42, 8]];
+
+const canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const spot = { x: .5, y: .5, vx: 0, vy: 0 };
+let W = 0, H = 0, rows = 6, gap = 8, pointer = null, lastMove = -1e9, waves = [], last = 0, clock = 0;
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const bell = (d) => Math.exp(-d * d);
+
+function heat(v) {
+  const t = clamp(v, 0, 1) * (HEAT.length - 1), i = Math.min(HEAT.length - 2, t | 0), f = t - i;
+  return `rgb(${HEAT[i].map((a, k) => Math.round(a + (HEAT[i + 1][k] - a) * f))})`;
+}
+
+function resize() {
+  const box = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+  W = box.width; H = box.height;
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  rows = clamp(Math.round(3.4 + 3.6 * H / W), 4, 11);
+  gap = clamp(Math.min(W, H) * .012, 5, 12);
+  if (still.matches) draw(2);
+}
+
+// Shockwaves from clicks: a ring that expands and fades.
+function shock(x, y, t) {
+  let s = 0;
+  for (const w of waves) {
+    const age = t - w.t, d = Math.hypot((x - w.x) * W, (y - w.y) * H) / Math.max(W, H);
+    s += 1.3 * bell((d - age * .75) / .11) * Math.exp(-age * 1.6);
+  }
+  return s;
+}
+
+// How far to open the width axis, and how much to scale the rest, to fill `width` exactly.
+function fit(ch, width, sy) {
+  const [adv, dAdv] = GLYPHS[ch];
+  const t = clamp((width / Math.min(sy, W * .00042) - adv) / dAdv, 0, 1);
+  return [t, width / (adv + dAdv * t)];
+}
+
+// Blank space on the left and right of a glyph, so rows can sit flush with the edges.
+function bearings(ch, width, sy) {
+  const [adv, dAdv, , p, d] = GLYPHS[ch], [t, sx] = fit(ch, width, sy);
+  let lo = Infinity, hi = -Infinity;
+  for (let k = 0; k < p.length; k += 2) { const v = p[k] + d[k] * t; lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  return [lo * sx, (adv + dAdv * t - hi) * sx];
+}
+
+function glyph(ch, x, base, width, sy) {
+  const [, , ops, p, d] = GLYPHS[ch], [t, sx] = fit(ch, width, sy);
+  const X = (k) => x + (p[k] + d[k] * t) * sx, Y = (k) => base - (p[k + 1] + d[k + 1] * t) * sy;
+  let k = 0;
+  ctx.beginPath();
+  for (const op of ops) {
+    if (op === 'M') { ctx.moveTo(X(k), Y(k)); k += 2; }
+    else if (op === 'L') { ctx.lineTo(X(k), Y(k)); k += 2; }
+    else if (op === 'Q') { ctx.quadraticCurveTo(X(k), Y(k), X(k + 2), Y(k + 2)); k += 4; }
+    else ctx.closePath();
+  }
+  ctx.fill();
+}
+
+function draw(t) {
+  ctx.clearRect(0, 0, W, H);
+  const ry = Math.max(.2, 1.1 / rows);
+  const heights = Array.from({ length: rows }, (_, r) => {
+    const y = (r + .5) / rows;
+    return Math.exp(.42 * Math.sin(r * .95 + t * .7) + 1.05 * bell((y - spot.y) / ry) + .5 * shock(spot.x, y, t));
+  });
+  const unit = (H - gap * (rows - 1)) / heights.reduce((a, b) => a + b);
+  let y = 0;
+  heights.forEach((v, r) => {
+    const h = v * unit, cy = (r + .5) / rows;
+    const hot = [...WORD].map((_, i) => {
+      const cx = (i + .5) / WORD.length;
+      return bell(Math.hypot((cx - spot.x) / .2, (cy - spot.y) / (ry * 1.25))) + shock(cx, cy, t);
+    });
+    const w = hot.map((z, i) => Math.exp(
+      .5 * Math.sin(i * .8 + r * .5 + t) + .25 * Math.sin(i * .45 - r * .7 + t * .6) + 1.15 * z));
+    const sum = w.reduce((a, b) => a + b);
+    const sy = h / CAP, end = WORD.length - 1;
+    let left = 0, total = W;
+    for (let n = 0; n < 3; n++) {
+      left = bearings(WORD[0], w[0] / sum * total, sy)[0];
+      total = W + left + bearings(WORD[end], w[end] / sum * total, sy)[1];
+    }
+    let x = -left;
+    w.forEach((v, i) => {
+      const width = v / sum * total;
+      ctx.fillStyle = heat(hot[i] * 1.12 - .12);
+      glyph(WORD[i], x, y + h, width, sy);
+      x += width;
+    });
+    y += h + gap;
+  });
+}
+
+function frame(now) {
+  const dt = Math.min(.04, (now - last) / 1000 || 0);
+  last = now; clock += dt;
+  const idle = !pointer || now - lastMove > 4000;
+  const tx = idle ? .5 + .42 * Math.sin(clock * .53) : pointer.x;
+  const ty = idle ? .5 + .4 * Math.sin(clock * .37 + 1.2) : pointer.y;
+  const k = idle ? 9 : 70, c = idle ? 6 : 13;
+  spot.vx += ((tx - spot.x) * k - spot.vx * c) * dt; spot.x += spot.vx * dt;
+  spot.vy += ((ty - spot.y) * k - spot.vy * c) * dt; spot.y += spot.vy * dt;
+  waves = waves.filter((w) => clock - w.t < 3);
+  draw(clock);
+  if (!still.matches) requestAnimationFrame(frame);
+}
+
+const at = (e) => {
+  const b = canvas.getBoundingClientRect();
+  return { x: clamp((e.clientX - b.left) / b.width, 0, 1), y: clamp((e.clientY - b.top) / b.height, 0, 1) };
+};
+addEventListener('pointermove', (e) => { pointer = at(e); lastMove = performance.now(); });
+canvas.addEventListener('pointerdown', (e) => {
+  pointer = at(e); lastMove = performance.now();
+  waves.push({ ...pointer, t: clock });
+});
+new ResizeObserver(resize).observe(canvas);
+still.addEventListener('change', () => still.matches ? draw(2) : requestAnimationFrame(frame));
+resize();
+if (still.matches) { spot.x = .68; spot.y = .42; draw(2); } else requestAnimationFrame(frame);
+</script>
 </body>
 </html>
