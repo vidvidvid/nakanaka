@@ -83,7 +83,7 @@ main > h2 { margin: clamp(44px, 4.5vw, 82px) 0 18px; }
   align-items: center;
   grid-template-columns: var(--title) 1fr clamp(24px, 2.1vw, 38px);
   min-height: clamp(94px, 8.6vw, 148px);
-  padding-block: 14px;
+  padding-block: clamp(18px, 1.6vw, 21px);
 }
 h3 { font-weight: 500; font-size: clamp(32px, 3.4vw, 56px); letter-spacing: -.055em; line-height: 1.05; }
 p { font-size: clamp(16px, 1.27vw, 22px); line-height: 1.35; letter-spacing: -.015em; color: var(--muted); padding-right: 1rem; text-wrap: balance; }

@@ -5,6 +5,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const touch = matchMedia('(hover: none), (pointer: coarse)');
 const svgNS = 'http://www.w3.org/2000/svg';
 const period = 60; // columns in one repeat
+const motifScale = 1.3;
+const overhang = 5 * (motifScale - 1); // extra width on each side of the centrepiece
 const minRadius = 38, maxRadius = 46;
 const ease = t => t * t * (3 - 2 * t);
 
@@ -19,12 +21,15 @@ function repeatFor(id) {
     for (let y = -5; y <= 5; y++) {
       let knit;
       if (d <= 5) knit = motif[y + 5][x + 5] === '#';
-      else if (d >= 13 && d <= 21) knit = trim[y + 4]?.[d - 13] === '#';
+      else if (d < 13) knit = !y && (d === 9 || d === 11);
+      else if (d <= 21) knit = trim[y + 4]?.[d - 13] === '#';
       else if (d >= period / 2 - 2) knit = Math.abs(y) === period / 2 - d;
       else knit = !y && d % 2 === 0;
       if (knit) column.push(y);
     }
-    return column;
+    // Scale around the centre of each repeat, leaving the edging in place.
+    const scale = d <= 5 ? motifScale : 1;
+    return { rows: column, scale, offset: x * (scale - 1) };
   });
 }
 
@@ -32,10 +37,11 @@ function wireThread(row) {
   const repeat = repeatFor(row.parentElement.dataset.pattern);
   const thread = document.createElementNS(svgNS, 'svg');
   const line = document.createElementNS(svgNS, 'path');
-  const stitches = document.createElementNS(svgNS, 'path');
+  const border = document.createElementNS(svgNS, 'path');
+  const motif = document.createElementNS(svgNS, 'path');
   thread.setAttribute('class', 'thread');
   thread.setAttribute('aria-hidden', 'true');
-  thread.append(line, stitches);
+  thread.append(line, border, motif);
 
   let width, pitch, origin, center, target, progress = 0;
   let frame, last, active, scrolling;
@@ -46,25 +52,29 @@ function wireThread(row) {
     const radius = progress * (2 - progress) * span;
     const left = center - radius * pitch;
     const right = center + radius * pitch;
-    const first = Math.ceil((left - origin) / pitch);
-    const end = (right - origin) / pitch;
-    let path = '';
+    const first = Math.ceil((left - origin) / pitch - overhang);
+    const end = (right - origin) / pitch + overhang;
+    let trim = '', illustration = '';
     for (let i = first; i <= end; i++) {
-      const x = origin + i * pitch;
+      const { rows, scale, offset } = repeat[(i % period + period) % period];
+      const x = origin + (i + offset) * pitch;
       const edge = radius - Math.abs(x - center) / pitch;
-      for (const y of repeat[(i % period + period) % period]) {
+      if (edge <= 0) continue;
+      for (const y of rows) {
         // Unfold each V from the seam with the outer rows trailing slightly.
         const k = ease(Math.max(0, Math.min(1, (edge - Math.abs(y) * .8) / 10)));
         if (!k) continue;
-        const w = .41 * pitch * k, h = .76 * pitch * k;
+        const w = .41 * pitch * scale * k, h = .76 * pitch * scale * k;
         const top = y * h * 1.04 - h / 2;
-        path += `M${x - w} ${top}l${w} ${h} ${w} ${-h}`;
+        const stitch = `M${x - w} ${top}l${w} ${h} ${w} ${-h}`;
+        if (scale === 1) trim += stitch;
+        else illustration += stitch;
       }
     }
     line.setAttribute('d', `M0 0 H${left} M${right} 0 H${width}`);
     line.style.strokeOpacity = .24 + progress * .38;
-    stitches.setAttribute('d', path);
-    stitches.setAttribute('stroke-width', pitch * .46);
+    border.setAttribute('d', trim);
+    motif.setAttribute('d', illustration);
   }
 
   function clear() {
@@ -77,7 +87,7 @@ function wireThread(row) {
     frame = null;
     const dt = Math.max(0, Math.min(64, now - last));
     last = now;
-    const duration = scrolling ? (active ? 260 : -180) : (active ? 435 : -295);
+    const duration = scrolling ? (active ? 335 : -180) : (active ? 560 : -295);
     progress = Math.max(0, Math.min(1, progress + dt / duration));
     if (!active && !progress) return clear();
     center += (target - center) * (1 - Math.exp(-dt / 65));
@@ -103,6 +113,8 @@ function wireThread(row) {
     target = Math.max(margin, Math.min(width - margin, x));
     active = true;
     if (!thread.isConnected) {
+      border.setAttribute('stroke-width', pitch * .46);
+      motif.setAttribute('stroke-width', pitch * .46 * motifScale);
       center = origin = target;
       row.append(thread);
       draw();
