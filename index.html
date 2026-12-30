@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="language.js" defer></script>
 <script src="patterns.js" defer></script>
-<script src="knit.js" defer></script>
+<script src="knit.js?v=2" defer></script>
 <script src="thread.js" defer></script>
 </head>
 <body id="top">
@@ -32,11 +32,10 @@
     <img src="work/nakanaka.svg" width="1090" height="120" alt="nakanaka">
     <svg id="knit" aria-hidden="true" viewBox="-54.5 -6 109 12">
       <defs>
-        <path id="motif"/>
         <path id="trim"/>
       </defs>
-      <use href="#motif" x="-65"/>
-      <use href="#motif" x="65"/>
+      <path id="motif" transform="translate(-65 0)"/>
+      <path id="motif-right" transform="translate(65 0)"/>
       <use href="#trim" transform="scale(-1 1)"/>
       <use href="#trim"/>
     </svg>
