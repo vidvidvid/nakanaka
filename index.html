@@ -1,220 +1,428 @@
 <!doctype html>
-<html lang="sl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nakanaka</title>
-<meta name="description" content="nakanaka – vid@nakanaka.si">
-<meta name="theme-color" content="#123033">
+<title>nakanaka — Vid Topolovec</title>
+<meta name="description" content="Software projects by Vid Topolovec, from community funding and creative networks to music tools and developer infrastructure.">
+<meta name="theme-color" content="#f7f6f1">
 <meta property="og:title" content="nakanaka">
-<meta property="og:description" content="vid@nakanaka.si">
+<meta property="og:description" content="Software projects by Vid Topolovec, from community funding and creative networks to music tools and developer infrastructure.">
 <meta property="og:url" content="https://nakanaka.si/">
 <meta property="og:image" content="https://nakanaka.si/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://nakanaka.si/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22.3 -93.7 120 120'%3E%3Crect x='-22.3' y='-93.7' width='120' height='120' rx='26' fill='%23123033'/%3E%3Cpath d='M3.6 -0.0L20.8 -0.0L20.8 -55.3L21.0 -55.3L43.0 -0.0L70.1 -0.0L70.1 -67.5L52.9 -67.5L52.8 -13.1L52.6 -13.1L31.0 -67.5L3.6 -67.5Z' fill='%23f4e8d0'/%3E%3C/svg%3E">
-<style>
-  * { box-sizing: border-box; margin: 0; }
-  html { background: #123033; color: #f4e8d0; overflow: hidden; }
-  body { width: 100%; height: 100vh; height: 100svh; position: relative; overflow: hidden; font: 700 1.25rem/1 system-ui, sans-serif; }
-  canvas { position: absolute; top: 0; left: 0; display: block; }
-  h1, a { position: absolute; left: 6vw; }
-  h1 { top: 6vw; font-size: 14vw; }
-  a { bottom: 6vw; color: inherit; }
-  /* Once knitted, the text lives in the stitches; the real heading and link stay on top, unseen. */
-  .knitted h1, .knitted a { color: transparent; text-decoration: none; overflow: hidden; white-space: nowrap; }
-  .knitted h1 { width: 1px; height: 1px; }
-  .knitted a { border-radius: 6px; }
-  a:focus-visible { outline: 3px solid #f0a52b; }
-</style>
+<link rel="icon" href="work/monogram.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="language.js" defer></script>
+<script src="patterns.js" defer></script>
+<script src="knit.js" defer></script>
+<script src="thread.js" defer></script>
 </head>
-<body>
-<canvas id="knit" aria-hidden="true"></canvas>
-<h1>nakanaka</h1>
-<a href="mailto:vid@nakanaka.si">vid@nakanaka.si</a>
+<body id="top">
+<header class="masthead">
+  <h1>
+    <img src="work/nakanaka.svg" width="1090" height="120" alt="nakanaka">
+    <svg id="knit" aria-hidden="true" viewBox="-54.5 -6 109 12">
+      <defs>
+        <path id="motif"/>
+        <path id="trim"/>
+      </defs>
+      <use href="#motif" x="-65"/>
+      <use href="#motif" x="65"/>
+      <use href="#trim" transform="scale(-1 1)"/>
+      <use href="#trim"/>
+    </svg>
+  </h1>
+</header>
+<svg class="icons" width="0" height="0" aria-hidden="true">
+  <symbol id="out" viewBox="-4 -4 98 98">
+    <path fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" d="
+      M11 0l4 9 4-9M21 0l4 9 4-9M31 0l4 9 4-9M41 0l4 9 4-9M51 0l4 9 4-9M61 0l4 9 4-9M71 0l4 9 4-9M81 0l4 9 4-9
+      M61 10l4 9 4-9M71 10l4 9 4-9M81 10l4 9 4-9
+      M51 20l4 9 4-9M61 20l4 9 4-9M81 20l4 9 4-9
+      M41 30l4 9 4-9M51 30l4 9 4-9M81 30l4 9 4-9
+      M31 40l4 9 4-9M41 40l4 9 4-9M81 40l4 9 4-9
+      M21 50l4 9 4-9M31 50l4 9 4-9M81 50l4 9 4-9
+      M11 60l4 9 4-9M21 60l4 9 4-9M81 60l4 9 4-9
+      M1 70l4 9 4-9M11 70l4 9 4-9M81 70l4 9 4-9
+      M1 80l4 9 4-9"/>
+  </symbol>
+  <symbol id="up" viewBox="-3 -3 96 96">
+    <path fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" d="
+      M41 0l4 9 4-9
+      M31 10l4 9 4-9M41 10l4 9 4-9M51 10l4 9 4-9
+      M21 20l4 9 4-9M31 20l4 9 4-9M41 20l4 9 4-9M51 20l4 9 4-9M61 20l4 9 4-9
+      M11 30l4 9 4-9M21 30l4 9 4-9M41 30l4 9 4-9M61 30l4 9 4-9M71 30l4 9 4-9
+      M1 40l4 9 4-9M11 40l4 9 4-9M41 40l4 9 4-9M71 40l4 9 4-9M81 40l4 9 4-9
+      M41 50l4 9 4-9
+      M41 60l4 9 4-9
+      M41 70l4 9 4-9
+      M41 80l4 9 4-9"/>
+  </symbol>
+</svg>
 
-<script id="yarn" type="x-shader/x-fragment">
-precision highp float;
-uniform sampler2D chart;          // the knitting chart: one texel per stitch
-uniform vec2 res, grid, cell;
+<main>
+  <div class="intro">
+    <h2>Vid Topolovec <span class="slash">/</span> <span data-sl="Projekti">Projects</span> <span class="count">(42)</span></h2>
+    <a class="contact" href="mailto:vid@nakanaka.si">vid@nakanaka.si</a>
+    <nav class="language" aria-label="Language" hidden>
+      <a href="?lang=en" lang="en" hreflang="en" aria-label="EN – English">EN</a>
+      <a href="?lang=sl" lang="sl" hreflang="sl" aria-label="SL – Slovenščina">SL</a>
+    </nav>
+  </div>
+  <ul class="projects" role="list">
+    <li data-pattern="ma-earth">
+      <a href="https://maearth.com/">
+        <h3>Ma Earth</h3>
+        <p data-sl="Donacije in dodatna sredstva za lokalne pobude za obnovo narave">Donations and matching funds for community-led nature restoration</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="kljukavica">
+      <a href="https://kljukavica.com/en" data-href-sl="https://kljukavica.com/">
+        <h3>Kljukavica</h3>
+        <p data-sl="Ustvarjalci z Balkana se tu povežejo, predstavijo svoje delo in najdejo razpise">Helping Balkan creators find collaborators, share work and discover open calls</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="racunko">
+      <a href="https://racunko.je/">
+        <h3>Računko</h3>
+        <p data-sl="Izdajanje računov, povezovanje bančnih plačil z računi in izvoz za eDavke">Invoicing, payment matching and eDavki exports for Slovenian businesses</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="ecliptica">
+      <a href="https://www.ecliptica.ai/">
+        <h3>Ecliptica</h3>
+        <p data-sl="Orodja za analizo trgov, spremljanje portfeljev in trgovanje za investicijske sklade">Research, portfolio monitoring and trading tools for investment funds</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+  </ul>
 
-float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-vec3 yarn(float i) {
-  if (i < .5) return vec3(.075, .215, .225);   // petrol
-  if (i < 1.5) return vec3(.965, .905, .79);   // cream
-  if (i < 2.5) return vec3(.945, .66, .2);     // mustard
-  return vec3(.76, .1, .16);                   // carnation red
-}
+  <h2 data-sl="Platforme in sodelovanje">Platforms &amp; collaboration</h2>
+  <ul class="projects index" role="list">
+    <li data-pattern="bled-strategic-forum">
+      <a href="https://www.bledstrategicforum.org/">
+        <time datetime="2025">2025</time>
+        <h3>Bled Strategic Forum</h3>
+        <p data-sl="Spletišče konference, sprotni program in arhiv posnetkov">Conference site, live agenda and broadcast archive</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="optimism-retro-funding">
+      <a href="https://gov.optimism.io/t/voting-ux-for-retro-funding-5/8991">
+        <time datetime="2024">2024</time>
+        <h3>Optimism Retro Funding</h3>
+        <p data-sl="Vodenje razvoja vmesnika za glasovanje in razdelitev sredstev">Led frontend work on voting and grant allocation</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="raidguild-dungeon-master">
+      <a href="https://github.com/raid-guild/dungeon-master-v2">
+        <time datetime="2024">2024</time>
+        <h3>RaidGuild Dungeon Master</h3>
+        <p data-sl="Profili članov in imenik skupnosti RaidGuild">Member profiles and directory tools for RaidGuild</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="janitorai">
+      <a href="https://jani.com/">
+        <time datetime="2023">2023</time>
+        <h3>JanitorAI</h3>
+        <p data-sl="Vodenje razvoja uporabniškega vmesnika za klepet z liki">Led frontend development for character-based chat</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="quest-chains">
+      <a href="https://github.com/quest-chains/mono-repo">
+        <time datetime="2022">2022</time>
+        <h3>Quest Chains</h3>
+        <p data-sl="Razvoj vmesnika in koordinacija platforme za učenje z nalogami">Built the frontend and helped organize a quest-based learning platform</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="peoples">
+      <a href="https://github.com/People-s/peoples-app">
+        <time datetime="2022">2022</time>
+        <h3>People’s</h3>
+        <p data-sl="Vstopna stran in nadzorna plošča za decentralizirano družbeno omrežje">Landing page and dashboard for a decentralized social network</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="meisternote">
+      <a href="https://www.meistertask.com/pages/documentation">
+        <time datetime="2021">2021</time>
+        <h3>MeisterNote</h3>
+        <p data-sl="Skupno urejanje dokumentov in izmenjava znanja pri Meisterju">Shared documents and team knowledge at Meister</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="metagame">
+      <a href="https://github.com/MetaFam/TheGame">
+        <time datetime="2021">2021</time>
+        <h3>MetaGame</h3>
+        <p data-sl="Usklajevanje razvoja profilov in nalog na platformi MyMeta">Coordinated development of MyMeta profiles and quests</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="mindmeister">
+      <a href="https://www.mindmeister.com/">
+        <time datetime="2019">2019</time>
+        <h3>MindMeister</h3>
+        <p data-sl="Skupinsko ustvarjanje miselnih vzorcev pri Meisterju">Collaborative mind mapping at Meister</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="tango">
+      <a href="https://www.petrol.si/poslovne-resitve/energetske-resitve/tango">
+        <time datetime="2018">2018</time>
+        <h3>TANGO</h3>
+        <p data-sl="Prikaz energetskih podatkov pri SmartIS-u">Energy data visualization at SmartIS</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="smartcity">
+      <div>
+        <time datetime="2018">2018</time>
+        <h3>SmartCity</h3>
+        <p data-sl="Nadzorne plošče za občinske podatke pri SmartIS-u">Dashboards for municipal data at SmartIS</p>
+      </div>
+    </li>
+  </ul>
 
-void main() {
-  vec2 p = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y);
+  <h2 data-sl="Aplikacije in orodja">Apps &amp; tools</h2>
+  <ul class="projects index" role="list">
+    <li data-pattern="zero">
+      <a href="https://zeroeditor.sh/">
+        <time datetime="2026">2026</time>
+        <h3>zero</h3>
+        <p data-sl="Urejevalnik za vzporedno delo s programskimi agenti na macOS">A macOS editor for running coding agents in parallel</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="doppelganger">
+      <a href="https://download-production-14fa.up.railway.app/">
+        <time datetime="2026">2026</time>
+        <h3>doppelgänger</h3>
+        <p data-sl="Usklajevanje frekvenčne slike in dinamike z referenčno skladbo v Ableton Live">Matching EQ and dynamics to a reference track in Ableton Live</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="ape">
+      <a href="https://apps.apple.com/us/app/ape-habit-pet/id6821423654">
+        <time datetime="2026">2026</time>
+        <h3>ape</h3>
+        <p data-sl="Sledenje navadam na iPhonu s hišnim ljubljenčkom, ki raste s tabo">An iPhone habit tracker with a pet that grows with you</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="floor">
+      <div>
+        <time datetime="2026">2026</time>
+        <h3>floor</h3>
+        <p data-sl="Zbiranje nagrad ob obisku resničnih krajev z iPhonom">An iPhone app for collecting rewards at real places</p>
+      </div>
+    </li>
+    <li data-pattern="tokiflow">
+      <div>
+        <time datetime="2026">2026</time>
+        <h3>TokiFlow</h3>
+        <p data-sl="Časovnice ekip s povezavama z Linearjem in GitHubom">Team timelines synced with Linear and GitHub</p>
+      </div>
+    </li>
+    <li data-pattern="snagtorrent">
+      <div>
+        <time datetime="2026">2026</time>
+        <h3>SnagTorrent</h3>
+        <p data-sl="Odjemalec BitTorrent in ukazno orodje za macOS">A native BitTorrent client and command line tool for macOS</p>
+      </div>
+    </li>
+    <li data-pattern="found">
+      <a href="https://foundyours.xyz/">
+        <time datetime="2026">2026</time>
+        <h3>FOUND</h3>
+        <p data-sl="Iskanje neprevzetih žetonov NEAR po koncu zastavljanja">Finding unclaimed NEAR after unstaking</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="hackertracker">
+      <div>
+        <time datetime="2026">2026</time>
+        <h3>HackerTracker</h3>
+        <p data-sl="Iskanje in razvrščanje hekatonov">Hackathon discovery and opportunity ranking</p>
+      </div>
+    </li>
+    <li data-pattern="smart-reader">
+      <div>
+        <time datetime="2023">2023</time>
+        <h3>Smart Reader</h3>
+        <p data-sl="Razlaga pametnih pogodb v razumljivem jeziku">Smart contracts explained in plain language</p>
+      </div>
+    </li>
+  </ul>
 
-  // Stockinette: each stitch is a V, so shear the rows down towards the middle of the column.
-  vec2 g = p / cell;
-  float fx = fract(g.x), arm = 1. - abs(fx * 2. - 1.);
-  float s = g.y - .95 * arm + .5;
-  vec2 st = vec2(floor(g.x), floor(s));
-  float fy = fract(s);
-  vec4 c = texture2D(chart, (st + .5) / grid);
+  <h2 data-sl="Ustvarjalno programiranje">Creative coding</h2>
+  <ul class="projects index" role="list">
+    <li data-pattern="kres">
+      <div>
+        <time datetime="2026">2026</time>
+        <h3>Kres</h3>
+        <p data-sl="Skupni virtualni kres, ob katerem se kazalci obiskovalcev spremenijo v živali">A shared bonfire where each visitor’s cursor becomes an animal</p>
+      </div>
+    </li>
+    <li data-pattern="metamorfoza">
+      <a href="https://metamorfoza.art/">
+        <time datetime="2026">2026</time>
+        <h3>Metamorfoza</h3>
+        <p data-sl="Spletišča dogodkov in arhiv ljubljanskega umetniškega kolektiva">Event sites and archive for a Ljubljana arts collective</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="pixel-moss">
+      <a href="https://pixel-moss.vercel.app/">
+        <time datetime="2024">2024</time>
+        <h3>Pixel Moss</h3>
+        <p data-sl="Digitalni mah, ki se odziva na svetlobo in vlago">Digital moss that reacts to light and moisture</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="melting-through">
+      <a href="https://melting-through.vercel.app/">
+        <time datetime="2024">2024</time>
+        <h3>Melting through</h3>
+        <p data-sl="Spletišče razstave o skupnem ustvarjanju s čebeljim voskom in videom">Exhibition site for a participatory installation in beeswax and video</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+  </ul>
 
-  float idx = c.r > .5 ? 1. : floor(c.g * 5. + .5);
-  vec3 col = yarn(idx) * (.95 + .1 * hash(st));
+  <h2 data-sl="Protokoli in infrastruktura">Protocols &amp; infrastructure</h2>
+  <ul class="projects index" role="list">
+    <li data-pattern="matrix-terminal">
+      <a href="https://github.com/MatrixTerminal/terminal">
+        <time datetime="2025">2025</time>
+        <h3>Matrix Terminal</h3>
+        <p data-sl="Pogovorni vmesnik za trgovanje na različnih verigah blokov">A conversational interface for trading across blockchains</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="nerite">
+      <a href="https://www.nerite.org/">
+        <time datetime="2025">2025</time>
+        <h3>Nerite</h3>
+        <p data-sl="Uvodni koraki in najem posojil na omrežju Arbitrum">Onboarding and borrowing flows on Arbitrum</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="liquity">
+      <a href="https://www.liquity.org/">
+        <time datetime="2025">2025</time>
+        <h3>Liquity</h3>
+        <p data-sl="Izboljšave zanesljivosti aplikacije in podatkovnega API-ja">Application and data API reliability improvements</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="base-dollar">
+      <a href="https://github.com/basedollar/basedollar">
+        <time datetime="2025">2025</time>
+        <h3>Base Dollar</h3>
+        <p data-sl="Vmesniki za glasovanje in prevzem nagrad na omrežju Base">Interfaces for voting and claiming rewards on Base</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="must-finance">
+      <a href="https://github.com/MustangProtocol/must-finance">
+        <time datetime="2025">2025</time>
+        <h3>Must Finance</h3>
+        <p data-sl="Vmesnik za unovčenje stabilnega kovanca na omrežju Saga">Redemption flows for a stablecoin on Saga</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="firm-finance">
+      <a href="https://github.com/firm-money/firm">
+        <time datetime="2025">2025</time>
+        <h3>Firm Finance</h3>
+        <p data-sl="Posojilni vmesnik za omrežje Status">Lending interface for the Status network</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="gyoza-finance">
+      <a href="https://github.com/Gyoza-Finance/Gyoza">
+        <time datetime="2025">2025</time>
+        <h3>Gyoza Finance</h3>
+        <p data-sl="Izbira in prikaz zavarovanj v posojilni aplikaciji">Collateral selection and display for a lending app</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="ethereum-tag-service">
+      <a href="https://ets.xyz/">
+        <time datetime="2024">2024</time>
+        <h3>Ethereum Tag Service</h3>
+        <p data-sl="Razvoj paketa SDK in knjižnice za označevanje podatkov v Reactu">Built an SDK and React hooks for onchain tagging</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="ionic-protocol">
+      <a href="https://github.com/ionicprotocol/monorepo">
+        <time datetime="2024">2024</time>
+        <h3>Ionic Protocol</h3>
+        <p data-sl="Vodenje razvoja vmesnika za posojilno platformo">Led frontend development for a lending platform</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="hats-protocol">
+      <a href="https://www.hatsprotocol.xyz/">
+        <time datetime="2023">2023</time>
+        <h3>Hats Protocol</h3>
+        <p data-sl="Vmesniki za dodeljevanje vlog in prenos pooblastil">Interfaces for assigning roles and delegating permissions</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="rite-of-moloch">
+      <a href="https://github.com/rite-of-moloch/rom-frontend">
+        <time datetime="2022">2022</time>
+        <h3>Rite of Moloch</h3>
+        <p data-sl="Vključevanje novih članov z vračljivo varščino">Member onboarding with refundable commitment deposits</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+  </ul>
 
-  float round_ = pow(4. * arm * (1. - arm), .42) * pow(4. * fy * (1. - fy), .42);
-  float light = mix(.26, 1.06, round_) * (1. + .3 * (.5 - fy)) * (fx < .5 ? 1.05 : .95);
-  light *= .87 + .19 * (.5 + .5 * sin(6.2832 * (arm * 1.9 + fy * 1.1)));
-  light *= .96 + .08 * hash(floor(p / 1.5));
-  light *= 1. + .05 * sin(p.x / res.x * 9. + p.y / res.y * 4.);
-  gl_FragColor = vec4(col * light, 1.);
-}
-</script>
-<script>
-// Each glyph: [advance, advance delta, path ops, points, point deltas], from Anybody ExtraBold,
-// narrowest (width 50) plus the delta to widest (width 150). SIL Open Font License 1.1, see OFL.txt.
-const GLYPHS = {"N":[782,1615,"MLLLLLLLLLLLZ",[15.8232421875,0,281.3583984375,0,281.3583984375,1152.1980590820312,289.11944580078125,1152.1980590820312,337.09326171875,0,762.57275390625,0,762.57275390625,1350,495.5155029296875,1350,489.4271240234375,206.1734619140625,485.18817138671875,206.1734619140625,433.6922607421875,1350,15.8232421875,1350],[126.5662841796875,0,297.0408935546875,0,297.0408935546875,-103.21929931640625,292.80194091796875,-103.21929931640625,1160.769287109375,0,1420.2684326171875,0,1420.2684326171875,0,1251.31591796875,0,1257.404296875,123.767578125,1260.8822021484375,123.767578125,411.9410400390625,0,126.5662841796875,0]],"A":[617,1711,"MLLLLLLLZMLLLZ",[12.867431640625,0,284.25201416015625,0,292.44677734375,343.39117431640625,323.98687744140625,343.39117431640625,331.181640625,0,602.80517578125,0,519.6202392578125,1351.7610473632812,92.76922607421875,1351.7610473632812,291.68572998046875,541.9541625976562,305.07525634765625,1154.481201171875,310.3583984375,1154.481201171875,324.7479248046875,541.9541625976562],[91.3895263671875,0,275.71356201171875,0,439.42388916015625,-38.0523681640625,1277.536865234375,-38.0523681640625,1440.2471923828125,0,1624.332275390625,0,932.4435424804688,1.67266845703125,788.5614013671875,1.67266845703125,555.8821411132812,28.9197998046875,861.3829956054688,-17.9639892578125,858.099853515625,-17.9639892578125,1162.6007080078125,28.9197998046875]],"K":[628,1322,"MLLLLLLLLLLZ",[15.8232421875,0,282.8804931640625,0,282.8804931640625,583.2406005859375,345.72174072265625,0,615.8231811523438,0,522.0179443359375,674,614.0621337890625,1350,343.960693359375,1350,282.8804931640625,765.5204467773438,282.8804931640625,1350,15.8232421875,1350],[126.5662841796875,0,293.9967041015625,0,293.9967041015625,-6.0,1031.3944702148438,0,1281.1423950195312,0,454.728271484375,0,1278.9918212890625,0,1029.243896484375,0,293.9967041015625,6.76104736328125,293.9967041015625,0,126.5662841796875,0]]};
-const CAP = 1350;
+  <h2 data-sl="Hekatoni in prototipi">Hackathons &amp; prototypes</h2>
+  <ul class="projects index" role="list">
+    <li data-pattern="cryptoguard">
+      <a href="https://ethglobal.com/showcase/cryptoguard-mwj5y">
+        <time datetime="2024">2024</time>
+        <h3>CryptoGuard</h3>
+        <p data-sl="Brskalniški dodatek za prijavo lažnih spletnih strani · nagrada ETHOnline">A browser extension for reporting phishing sites · ETHOnline prize</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="daoquest">
+      <a href="https://ethglobal.com/showcase/daoquest-7cogz">
+        <time datetime="2022">2022</time>
+        <h3>DAOQuest</h3>
+        <p data-sl="Sprejem novih članov prek nalog · finalist hekatona DAOHacks">Quest-based onboarding for online communities · DAOHacks finalist</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+    <li data-pattern="daos-got-talent">
+      <a href="https://github.com/encode-bootcamp-the-buidlers/capstone-project">
+        <time datetime="2022">2022</time>
+        <h3>DAO’s Got Talent</h3>
+        <p data-sl="Glasovanje z digitalnimi zbirateljskimi predmeti na tekmovanju talentov">Voting with digital collectibles in a talent contest</p>
+        <svg class="arrow" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </li>
+  </ul>
+</main>
 
-// Fair Isle bands. The third one is "NAKA" in ASCII: one letter per column, one bit per stitch.
-const BITS = [...'NAKA'].map((c) => c.charCodeAt(0).toString(2).padStart(8, '0'));
-const BANDS = [
-  { yarn: 4, rows: ['.XX.XX..', 'XXXXXXX.', 'XXXXXXX.', 'XXXXXXX.', '.XXXXX..', '..XXX...', '...X....'] },
-  { yarn: 2, rows: ['...X....', '..X.X...', '.X.X.X..', 'X.XXX.X.', '.X.X.X..', '..X.X...', '...X....'] },
-  { yarn: 1, rows: [...Array(8)].map((_, bit) => BITS.map((b) => (b[bit] === '1' ? 'X' : '.') + '.').join('')) },
-];
-const BAND = 11;
-
-// The address, charted by hand: 7 stitches tall.
-const PIXELS = {
-  v: ['.....', '.....', 'X...X', 'X...X', 'X...X', '.X.X.', '..X..'],
-  i: ['X', '.', 'X', 'X', 'X', 'X', 'X'],
-  d: ['...X', '...X', '.XXX', 'X..X', 'X..X', 'X..X', '.XXX'],
-  '@': ['.XXXXX.', 'X.....X', 'X.XXX.X', 'X.X.X.X', 'X.XXXXX', 'X......', '.XXXXX.'],
-  n: ['....', '....', 'XXX.', 'X..X', 'X..X', 'X..X', 'X..X'],
-  a: ['....', '....', 'XXX.', '...X', '.XXX', 'X..X', '.XXX'],
-  k: ['X...', 'X...', 'X..X', 'X.X.', 'XX..', 'X.X.', 'X..X'],
-  '.': ['.', '.', '.', '.', '.', '.', 'X'],
-  s: ['....', '....', '.XXX', 'X...', '.XX.', '...X', 'XXX.'],
-};
-const ADDRESS = 'vid@nakanaka.si', LINE = 14;
-const ADDRESS_WIDTH = [...ADDRESS].reduce((w, c) => w + PIXELS[c][0].length + 1, -1);
-
-const $ = (id) => document.getElementById(id);
-const knit = $('knit'), link = document.querySelector('a');
-const chart = document.createElement('canvas'), cctx = chart.getContext('2d');
-const still = matchMedia('(prefers-reduced-motion: reduce)');
-let W, H, dpr, cw, ch, cols, rows, words, word;
-let last = 0, clock = 2, gl, U = {};
-
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
-function setupGL() {
-  gl = knit.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true });
-  if (!gl) return;
-  document.body.classList.add('knitted');
-  const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
-  const prog = gl.createProgram();
-  gl.attachShader(prog, shader(gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }'));
-  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, $('yarn').textContent));
-  gl.linkProgram(prog); gl.useProgram(prog);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, 'a');
-  gl.vertexAttribPointer(gl.getAttribLocation(prog, 'a'), 2, gl.FLOAT, false, 0, 0);
-  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-  for (const k of ['MIN_FILTER', 'MAG_FILTER']) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl.NEAREST);
-  for (const k of ['WRAP_S', 'WRAP_T']) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl.CLAMP_TO_EDGE);
-  for (const n of ['res', 'grid', 'cell']) U[n] = gl.getUniformLocation(prog, n);
-}
-
-function resize() {
-  W = document.body.clientWidth; H = document.body.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
-  const phone = W < 700;
-  cw = phone ? clamp(W / 76, 4.2, 8) : clamp(W / 190, 6, 13); ch = cw * .8;
-  cols = Math.ceil(W / cw) + 1; rows = Math.ceil(H / ch) + 1;
-  word = phone ? 'NAKA' : 'NAKANAKA';
-  const free = rows - BAND - LINE;
-  words = phone ? 2 * clamp(Math.round(free / 64), 1, 4) : clamp(Math.round(free / 32), 1, 6);
-  chart.width = cols; chart.height = rows;
-  knit.width = Math.round(W * dpr); knit.height = Math.round(H * dpr);
-  knit.style.width = W + 'px'; knit.style.height = H + 'px';
-  if (still.matches) draw();
-}
-
-// ---- Letters ----------------------------------------------------------------------------
-
-function glyph(chr, x, base, width, h) {
-  const [adv, dAdv, ops, p, d] = GLYPHS[chr], sy = h / CAP;
-  const t = clamp((width / (sy * .8) - adv) / dAdv, 0, 1), sx = width / (adv + dAdv * t);
-  const X = (k) => x + (p[k] + d[k] * t) * sx, Y = (k) => base - (p[k + 1] + d[k + 1] * t) * sy;
-  let k = 0;
-  cctx.beginPath();
-  for (const op of ops) {
-    if (op === 'M') { cctx.moveTo(X(k), Y(k)); k += 2; }
-    else if (op === 'L') { cctx.lineTo(X(k), Y(k)); k += 2; }
-    else if (op === 'Q') { cctx.quadraticCurveTo(X(k), Y(k), X(k + 2), Y(k + 2)); k += 4; }
-    else cctx.closePath();
-  }
-  cctx.fill();
-}
-
-function drawChart() {
-  cctx.fillStyle = '#000'; cctx.fillRect(0, 0, cols, rows);
-  const fixed = BAND * (words + 1) + LINE, h = Math.floor((rows - 1 - fixed) / words), used = h * words + fixed;
-  let y = Math.floor((rows - 1 - used) / 2);
-  for (let r = 0; r <= words; r++) {
-    const band = BANDS[r % 3], top = y + Math.floor((BAND - band.rows.length) / 2);
-    cctx.fillStyle = `rgb(0,${band.yarn * 51},0)`;
-    const shift = Math.floor(cols / 2) % 8;
-    band.rows.forEach((line, j) => {
-      for (let x = 0; x < cols; x++) if (line[(x - shift + 800) % 8] === 'X') cctx.fillRect(x, top + j, 1, 1);
-    });
-    y += BAND;
-    if (r === words) break;
-    const side = 2.5, air = 1, span = W / cw - side * 2 - air * (word.length - 1);
-    const w = [...word].map((_, i) => Math.exp((word.length > 4 ? 1 : .6)
-      * (.3 * Math.sin(i * .9 + r * 1.3 + clock * .3) + .14 * Math.sin(i * .5 - r + clock * .2))));
-    const sum = w.reduce((a, b) => a + b);
-    let x = side;
-    cctx.fillStyle = '#f00';
-    w.forEach((v, i) => { const width = v / sum * span; glyph(word[i], x, y + h, width, h); x += width + air; });
-    y += h;
-  }
-  drawAddress(y + Math.floor((LINE - 7) / 2) - 1);
-}
-
-function drawAddress(top) {
-  let x = Math.round((W / cw - ADDRESS_WIDTH) / 2);
-  link.style.cssText = `left:${(x - 3) * cw}px;top:${(top - 3) * ch}px;width:${(ADDRESS_WIDTH + 6) * cw}px;height:${13 * ch}px;bottom:auto`;
-  cctx.fillStyle = `rgb(0,${(link.matches(':hover, :focus-visible') ? 2 : 1) * 51},0)`;
-  for (const c of ADDRESS) {
-    PIXELS[c].forEach((line, j) => [...line].forEach((v, i) => { if (v === 'X') cctx.fillRect(x + i, top + j, 1, 1); }));
-    x += PIXELS[c][0].length + 1;
-  }
-}
-
-// ---- Loop --------------------------------------------------------------------------------
-
-function draw() {
-  drawChart();
-  gl.viewport(0, 0, knit.width, knit.height);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, chart);
-  gl.uniform2f(U.res, knit.width, knit.height); gl.uniform2f(U.grid, cols, rows);
-  gl.uniform2f(U.cell, cw * dpr, ch * dpr);
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
-}
-
-function frame(now) {
-  if (still.matches) return draw();
-  const dt = Math.min(.033, (now - last) / 1000 || 0);
-  last = now; clock += dt;
-  draw();
-  requestAnimationFrame(frame);
-}
-
-still.addEventListener('change', () => requestAnimationFrame(frame));
-setupGL();
-if (gl) { resize(); new ResizeObserver(resize).observe(document.body); requestAnimationFrame(frame); }
-</script>
+<footer>
+  <a class="contact" href="mailto:vid@nakanaka.si">vid@nakanaka.si</a>
+  <a href="#top"><span data-sl="Na vrh">Back to top</span><svg class="arrow" aria-hidden="true"><use href="#up"/></svg></a>
+</footer>
 </body>
 </html>
