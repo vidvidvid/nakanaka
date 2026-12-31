@@ -29,7 +29,7 @@ a { color: inherit; text-decoration: none; }
 }
 h1 {
   position: relative;
-  width: min(54vw, clamp(264px, 23vw, 354px));
+  width: min(56vw, clamp(288px, 25vw, 384px));
 }
 h1 img { display: block; width: 100%; height: auto; }
 #knit {
